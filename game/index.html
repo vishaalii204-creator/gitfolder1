@@ -1,0 +1,35 @@
+<h1>Guess the number</h1>
+<input id="guesnumber">
+<button onclick="Rcheck()">check</button>
+<p id="result">you are wrong/right</p>
+<p id="score"> Score:10</p>
+
+
+<script>
+    var guesnumber = document.getElementById("guesnumber")
+    var check = document.getElementById("result")
+    var score = document.getElementById("score")
+    var totelscore = 10
+
+    var randomNumber = Math.floor(Math.random() * 10) + 1
+
+    function Rcheck() {
+
+        var enternumber = guesnumber.value
+        if (randomNumber == enternumber) {
+            console.log("Right")
+            check.textContent = "Right"
+            alert("you won....")
+
+
+        } else {
+            totelscore = totelscore - 1
+            score.textContent = "score:" + totelscore
+
+            check.textContent = "wrong"
+
+        }
+
+    }
+
+</script>
